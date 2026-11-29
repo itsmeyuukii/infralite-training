@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { api } from '../api/client'
 
-const links = [{ to: '/infra', label: 'Infrastructure' }]
+const links = [
+  { to: '/infra', label: 'Infrastructure' },
+  { to: '/map', label: 'Map' },
+]
 
 export function Layout() {
   const [apiUp, setApiUp] = useState<boolean | null>(null)

@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { InfraPage } from './pages/infra/InfraPage'
 import { RoadsTab } from './pages/infra/RoadsTab'
+import { SectionsTab } from './pages/infra/SectionsTab'
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
           <Route path="infra" element={<InfraPage />}>
             <Route index element={<Navigate to="roads" replace />} />
             <Route path="roads" element={<RoadsTab />} />
+            <Route path="sections" element={<SectionsTab />} />
           </Route>
           <Route path="*" element={<p className="text-slate-500">Page not found.</p>} />
         </Route>

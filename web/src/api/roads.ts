@@ -7,4 +7,6 @@ export const roadsApi = {
   create: (input: RoadInput) => api.post<Road>('/roads', input).then((r) => r.data),
   update: (id: number, input: RoadInput) => api.put<Road>(`/roads/${id}`, input).then((r) => r.data),
   remove: (id: number) => api.delete(`/roads/${id}`),
+  /** Every road, for dropdowns. Fine for a training-sized table. */
+  options: () => roadsApi.list({ page: 1, pageSize: 100 }).then((p) => p.items),
 }

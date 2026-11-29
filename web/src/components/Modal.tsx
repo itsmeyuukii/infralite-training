@@ -16,7 +16,7 @@ export function Modal({ title, onClose, children, size = 'md' }: Props) {
   }, [onClose])
 
   return (
-    <div className="fixed inset-0 z-[1000] flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4">
+    <div className="fixed inset-0 z-[2000] flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4">
       <div
         role="dialog"
         aria-modal="true"

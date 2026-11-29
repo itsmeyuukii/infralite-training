@@ -1,6 +1,9 @@
 import { NavLink, Outlet } from 'react-router-dom'
 
-const tabs = [{ to: 'roads', label: 'Roads' }]
+const tabs = [
+  { to: 'roads', label: 'Roads' },
+  { to: 'sections', label: 'Road Sections' },
+]
 
 /** Infrastructure Management: one page with a tab per table, as in MYPS. */
 export function InfraPage() {

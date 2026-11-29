@@ -10,6 +10,12 @@ body {
   @apply bg-slate-50 text-slate-800 antialiased;
 }
 
+/* A crosshair while drawing or placing on a map, instead of Leaflet's grab hand. */
+.map-draw.leaflet-grab,
+.map-draw .leaflet-interactive {
+  cursor: crosshair;
+}
+
 /* A few shared looks, so the screens don't repeat long class lists. */
 @layer components {
   .input {

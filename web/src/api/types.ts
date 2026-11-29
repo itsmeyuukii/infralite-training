@@ -25,3 +25,22 @@ export type Road = Audit & {
 }
 
 export type RoadInput = { roadCode: string; name: string; classificationId: number }
+
+export type GeoPoint = { lat: number; lng: number }
+
+export type Section = Audit & {
+  id: number
+  sectionCode: string
+  roadId: number
+  roadCode: string
+  roadName: string
+  deoId: number
+  deoName: string
+  regionName: string
+  /** Metres, computed by the API from the path. */
+  lengthM: number
+  path: GeoPoint[]
+  bridgeCount: number
+}
+
+export type SectionInput = { sectionCode: string; roadId: number; deoId: number; path: GeoPoint[] }

@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
+import { BridgesTab } from './pages/infra/BridgesTab'
 import { InfraPage } from './pages/infra/InfraPage'
 import { RoadsTab } from './pages/infra/RoadsTab'
 import { SectionsTab } from './pages/infra/SectionsTab'
@@ -14,6 +15,7 @@ export default function App() {
             <Route index element={<Navigate to="roads" replace />} />
             <Route path="roads" element={<RoadsTab />} />
             <Route path="sections" element={<SectionsTab />} />
+            <Route path="bridges" element={<BridgesTab />} />
           </Route>
           <Route path="*" element={<p className="text-slate-500">Page not found.</p>} />
         </Route>

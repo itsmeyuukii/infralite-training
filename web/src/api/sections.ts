@@ -11,4 +11,6 @@ export const sectionsApi = {
   remove: (id: number) => api.delete(`/road-sections/${id}`),
   /** Every section of one road (for drawing its neighbours on the map). */
   ofRoad: (roadId: number) => sectionsApi.list({ roadId, page: 1, pageSize: 100 }).then((p) => p.items),
+  /** Every section, for dropdowns. Fine for a training-sized table. */
+  options: () => sectionsApi.list({ page: 1, pageSize: 100 }).then((p) => p.items),
 }

@@ -44,3 +44,33 @@ export type Section = Audit & {
 }
 
 export type SectionInput = { sectionCode: string; roadId: number; deoId: number; path: GeoPoint[] }
+
+export type Bridge = Audit & {
+  id: number
+  bridgeCode: string
+  name: string
+  roadSectionId: number
+  sectionCode: string
+  roadCode: string
+  sectionLengthM: number
+  /** Chainage: metres from the start of the section to the start of the bridge. */
+  fromM: number
+  lengthM: number
+  carriagewayM: number | null
+  overallWidthM: number
+  lat: number
+  lng: number
+}
+
+/** Numbers are null when the box is empty, so the API can say "Enter the length". */
+export type BridgeInput = {
+  bridgeCode: string
+  name: string
+  roadSectionId: number
+  fromM: number | null
+  lengthM: number | null
+  carriagewayM: number | null
+  overallWidthM: number | null
+  lat: number | null
+  lng: number | null
+}

@@ -9,3 +9,25 @@
 body {
   @apply bg-slate-50 text-slate-800 antialiased;
 }
+
+/* A few shared looks, so the screens don't repeat long class lists. */
+@layer components {
+  .input {
+    @apply rounded border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+  .btn-primary {
+    @apply rounded bg-brand px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-dark disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply rounded border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-50 disabled:opacity-40;
+  }
+  .btn-danger {
+    @apply rounded bg-red-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-red-800 disabled:opacity-50;
+  }
+  .link {
+    @apply text-brand hover:underline;
+  }
+  .link-danger {
+    @apply text-red-700 hover:underline;
+  }
+}

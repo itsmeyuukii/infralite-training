@@ -1,5 +1,6 @@
 using InfraLite.Api.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace InfraLite.Api.Data;
 
@@ -68,5 +69,18 @@ public class InfraLiteDbContext(DbContextOptions<InfraLiteDbContext> options) : 
             b.Entity(type).Property(nameof(AuditedEntity.CreatedBy)).HasMaxLength(200).IsRequired();
             b.Entity(type).Property(nameof(AuditedEntity.UpdatedBy)).HasMaxLength(200);
         }
+
+        // SQLite has no date type, so dates come back without their time zone. We always save UTC;
+        // marking them as UTC on the way out makes the JSON end in "Z" and the browser shows local time.
+        foreach (var entity in b.Model.GetEntityTypes())
+            foreach (var p in entity.GetProperties())
+            {
+                if (p.ClrType == typeof(DateTime))
+                    p.SetValueConverter(new ValueConverter<DateTime, DateTime>(
+                        v => v, v => DateTime.SpecifyKind(v, DateTimeKind.Utc)));
+                else if (p.ClrType == typeof(DateTime?))
+                    p.SetValueConverter(new ValueConverter<DateTime?, DateTime?>(
+                        v => v, v => v.HasValue ? DateTime.SpecifyKind(v.Value, DateTimeKind.Utc) : v));
+            }
     }
 }

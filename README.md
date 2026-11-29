@@ -89,7 +89,8 @@ git diff lab-02 lab-03 --stat
 | `lab-05` | Bridges + placing points | Bridges API, chainage rules, click the map to place a bridge on its section |
 | `lab-06` | Map + GeoJSON | `GET /api/geojson` and a Map page showing every section and bridge |
 
-Step-by-step notes for each lab are in [docs/LABS.md](docs/LABS.md).
+Step-by-step notes for each lab are in [docs/LABS.md](docs/LABS.md). The participant manual for the two-day code
+walkthrough (schedule, every session, an assessment) is [docs/manual/WEB-DEV-TRAINING-MANUAL.md](docs/manual/WEB-DEV-TRAINING-MANUAL.md).
 
 ## API
 

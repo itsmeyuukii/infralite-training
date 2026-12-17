@@ -90,7 +90,7 @@ git diff lab-02 lab-03 --stat
 | `lab-06` | Map + GeoJSON | `GET /api/geojson` and a Map page showing every section and bridge |
 
 Step-by-step notes for each lab are in [docs/LABS.md](docs/LABS.md). The participant manual for the two-day code
-walkthrough (schedule, every session, an assessment) is [docs/manual/WEB-DEV-TRAINING-MANUAL.md](docs/manual/WEB-DEV-TRAINING-MANUAL.md).
+walkthrough (course outline, every session, review questions) is [docs/manual/WEB-DEV-TRAINING-MANUAL.md](docs/manual/WEB-DEV-TRAINING-MANUAL.md).
 
 ## API
 

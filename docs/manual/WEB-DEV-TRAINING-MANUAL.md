@@ -18,7 +18,7 @@ The source code is public:
 
 By the end of the two days you can:
 
-- Run a .NET Web API and a React web application side by side, and explain how the browser reaches the API.
+- Run a .NET Web Application Programming Interface (API) and a React web application side by side, and explain how the browser reaches the API.
 
 - Read an Entity Framework Core model and say which tables, keys and relationships it creates.
 
@@ -28,7 +28,7 @@ By the end of the two days you can:
 
 - Draw lines and place points on a Leaflet map, and explain how a length and a chainage are worked out from map coordinates.
 
-- Publish data as GeoJSON and read it in any GIS tool.
+- Publish data as GeoJSON and read it in any geographic information system (GIS) tool.
 
 - Compare each part of InfraLite with the matching part of MYPS.
 
@@ -37,7 +37,7 @@ By the end of the two days you can:
 | Participants | What they need beforehand |
 | --- | --- |
 | Selected Planning Service staff – Central Office | Basic programming in any language. Comfortable with a terminal. |
-| IMS staff – Central Office | The same. Knowledge of SQL helps. |
+| Information Management Service (IMS) staff – Central Office | The same. Knowledge of Structured Query Language (SQL) helps. |
 
 You do not need to know C#, React or GIS beforehand. The walkthrough explains each piece as it appears.
 
@@ -69,39 +69,28 @@ Each session in this manual has the same parts:
 
 - Text in double quotes is copied exactly from the screen, e.g. "Delete its sections first".
 
-# Training Schedule
+# Course Outline
 
-The training runs on **Tuesday 5 and Wednesday 6 January 2027** at the DPWH Central Office, as the second training of the Web-based MYPS series.
+The training runs over two days. The facilitator gives you the program with the times on the first day.
 
 ## Day 1 – Foundations: Database, API and Screens
 
-| Time | Session | Tag |
-| --- | --- | --- |
-| 08:00 – 08:30 | Registration and opening | |
-| 08:30 – 09:30 | Session 1 – The Stack and the Project | `lab-00` |
-| 09:30 – 09:45 | Break | |
-| 09:45 – 11:00 | Session 2 – The Database | `lab-01` |
-| 11:00 – 12:00 | Session 3 – The Roads API (part 1: reading data) | `lab-02` |
-| 12:00 – 13:00 | Lunch | |
-| 13:00 – 14:15 | Session 3 – The Roads API (part 2: rules and tests) | `lab-02` |
-| 14:15 – 14:30 | Break | |
-| 14:30 – 16:30 | Session 4 – The Roads Screen | `lab-03` |
-| 16:30 – 17:00 | Day 1 recap and questions | |
+| Session | Tag |
+| --- | --- |
+| Session 1 – The Stack and the Project | `lab-00` |
+| Session 2 – The Database | `lab-01` |
+| Session 3 – The Roads API: reading data, then rules and tests | `lab-02` |
+| Session 4 – The Roads Screen | `lab-03` |
 
 ## Day 2 – Maps and GIS
 
-| Time | Session | Tag |
-| --- | --- | --- |
-| 08:00 – 08:15 | Day 1 in five minutes | |
-| 08:15 – 10:00 | Session 5 – Road Sections and Drawing Lines | `lab-04` |
-| 10:00 – 10:15 | Break | |
-| 10:15 – 12:00 | Session 6 – Bridges and Snapping to a Line | `lab-05` |
-| 12:00 – 13:00 | Lunch | |
-| 13:00 – 14:15 | Session 7 – GeoJSON and the Network Map | `lab-06` |
-| 14:15 – 14:30 | Break | |
-| 14:30 – 15:45 | Session 8 – Guided Exercise | `main` |
-| 15:45 – 16:30 | Assessment and InfraLite compared with MYPS | |
-| 16:30 – 17:00 | Closing and training evaluation | |
+| Session | Tag |
+| --- | --- |
+| Session 5 – Road Sections and Drawing Lines | `lab-04` |
+| Session 6 – Bridges and Snapping to a Line | `lab-05` |
+| Session 7 – GeoJSON and the Network Map | `lab-06` |
+| Session 8 – Guided Exercise | `main` |
+| Review questions and InfraLite compared with MYPS | |
 
 # Before the Training
 
@@ -111,7 +100,7 @@ Set up your laptop before Day 1. The setup takes about 30 minutes on a good conn
 
 | Tool | Version | Check it with |
 | --- | --- | --- |
-| .NET SDK | 8.0 or newer | `dotnet --version` |
+| .NET software development kit (SDK) | 8.0 or newer | `dotnet --version` |
 | Node.js | 20 or newer (LTS) | `node -v` |
 | Git | any recent version | `git --version` |
 | Visual Studio Code | latest, with the **C# Dev Kit** extension | |
@@ -197,7 +186,7 @@ Run the API and the web application. The page shows "API status: ok".
 
 ***Walkthrough***
 
-The facilitator opens the repository in VS Code and walks the two halves:
+The facilitator opens the repository in Visual Studio Code and walks the two halves:
 
 | Part | Folder | MYPS equivalent |
 | --- | --- | --- |
@@ -223,7 +212,7 @@ server: {
 },
 ```
 
-Because the browser sees one address, there is no CORS (cross-origin) setup to do. MYPS uses the same proxy in `FE/vite.config.ts`.
+Because the browser sees one address, there is no cross-origin resource sharing (CORS) setup to do. MYPS uses the same proxy in `FE/vite.config.ts`.
 
 `web/src/api/client.ts` creates the one axios instance every screen uses, with `baseURL: '/api'`.
 
@@ -255,7 +244,7 @@ Start the API. It creates `api/InfraLite.Api/infralite.db` and fills it with the
 
 ***Walkthrough***
 
-**The entities.** Each class in `api/.../Models/` is a table. `Road`, `RoadSection` and `Bridge` copy the MYPS future-infrastructure tables in a simpler form, with lookup tables for classification, region and DEO.
+**The entities.** Each class in `api/.../Models/` is a table. `Road`, `RoadSection` and `Bridge` copy the MYPS future-infrastructure tables in a simpler form, with lookup tables for classification, region and District Engineering Office (DEO).
 
 ```csharp
 public class RoadSection : AuditedEntity
@@ -308,7 +297,7 @@ var deos = await db.Deos.OrderBy(d => d.RegionId).ThenBy(d => d.Name)
     .ToListAsync();
 ```
 
-![Swagger with GET /api/lookups executed, showing the request URL and a response body listing the three road classifications](images/wd-02-swagger-lookups.png)
+![Swagger with GET /api/lookups executed, showing the request address and a response body listing the three road classifications](images/wd-02-swagger-lookups.png)
 
 *Figure 2. GET /api/lookups in Swagger.*
 
@@ -316,7 +305,7 @@ var deos = await db.Deos.OrderBy(d => d.RegionId).ThenBy(d => d.Name)
 
 - In Swagger, run `GET /api/lookups`. Count the classifications, regions and DEOs.
 
-- Install the **SQLite Viewer** extension in VS Code and open `infralite.db`. Look at the `RoadSections` table and its `Path` column: the line is stored as JSON text.
+- Install the **SQLite Viewer** extension in Visual Studio Code and open `infralite.db`. Look at the `RoadSections` table and its `Path` column: the line is stored as JavaScript Object Notation (JSON) text.
 
 ***Check***
 
@@ -326,7 +315,7 @@ var deos = await db.Deos.OrderBy(d => d.RegionId).ThenBy(d => d.Name)
 
 - Entities are tables; the DbContext holds the rules the database enforces (unique, required, restrict).
 
-- A DTO (here `DeoOptionDto`) is what the API sends. It is not the entity, so the API never exposes more than it means to.
+- A data transfer object (DTO), here `DeoOptionDto`, is what the API sends. It is not the entity, so the API never exposes more than it means to.
 
 - MYPS: the same pattern, with SQL Server instead of SQLite and the entities in `DBHelper/Models`.
 
@@ -362,7 +351,7 @@ public async Task<PagedResult<RoadDto>> List([FromQuery] ListQuery q)
 
 Points to notice:
 
-- `AsNoTracking` — the rows are only read, so EF Core does not watch them for changes.
+- `AsNoTracking` — the rows are only read, so Entity Framework (EF) Core does not watch them for changes.
 
 - The count is taken before `Skip` and `Take`, so the screen can show "1–10 of 23".
 
@@ -629,7 +618,7 @@ Open the **Bridges** tab and click **Add bridge**.
 
 **Chainage.** A bridge's **From** is its chainage: the distance along the section, from the section's first point, to where the bridge starts. MYPS bridges carry the same From, Length, Carriageway and Overall Width.
 
-**Snapping.** When you click the map, the form finds the nearest spot on the section's line and works out how far along the line it is. `GeoMath.Locate` (API) and `snapToPath` (web) are the same algorithm. For each piece of the line it finds the closest point, and keeps the closest overall:
+**Snapping.** When you click the map, the form finds the nearest spot on the section's line and works out how far along the line it is. `GeoMath.Locate` in the API and `snapToPath` in the web application are the same algorithm. For each piece of the line it finds the closest point, and keeps the closest overall:
 
 ```csharp
 // t = how far along this piece (0 = at a, 1 = at b) the nearest spot is.
@@ -729,7 +718,7 @@ GeoJSON writes **longitude first**, `[lng, lat]`, the opposite of Leaflet's `[la
 />
 ```
 
-Popups are HTML text, so every value from the database goes through `esc()` first. Without it, a road named `<script>…` would run as code in the browser.
+Popups are HyperText Markup Language (HTML) text, so every value from the database goes through `esc()` first. Without it, a road named `<script>…` would run as code in the browser.
 
 ![The Network map page: Mindanao with the sample sections coloured by classification, bridges as circles, a legend, and an open popup for bridge MN-B004](images/wd-10-map.png)
 
@@ -796,11 +785,9 @@ Add an optional `minLengthKm` to `GET /api/road-sections` and a "Longer than …
 
 `dotnet test` still passes, and the new field or filter works from the screen.
 
-# Assessment
+# Review Questions
 
-Answer the questions on your own. The answer key is at the end of this chapter.
-
-## Questions
+Answer the questions on your own. The facilitator goes through the answers at the open forum at the end of Day 2.
 
 1. Why does the browser call `/api/roads` and not `http://localhost:5080/api/roads` during development?
 
@@ -825,32 +812,6 @@ Answer the questions on your own. The answer key is at the end of this chapter.
 11. The screen already snaps a bridge onto the line. Why does the API check the distance to the line again?
 
 12. Why does `MapPage.tsx` pass database values through `esc()` before putting them in a popup?
-
-## Answer Key
-
-1. Vite's proxy (`web/vite.config.ts`) forwards `/api` to port 5080. The browser sees one address, so no CORS setup is needed.
-
-2. `InfraLiteDbContext.cs`: `.OnDelete(DeleteBehavior.Restrict)` on the section's relationship to its road.
-
-3. `Road` is the entity (the table). `RoadDto` is what the API sends: it adds the classification name and the section count, and leaves out the linked objects such as the list of sections.
-
-4. Two errors, one on `name` and one on `roadCode`, in one answer with status 400.
-
-5. They need no database. They take plain objects (and the section, for bridges) and return the errors.
-
-6. 409 Conflict. The input is valid; it is the state of the data (existing sections) that prevents the action.
-
-7. The search text, the current page, the loaded page of rows, loading and error state, and a `reload` function.
-
-8. From the line drawn on the map: the API adds up the haversine distance between its points on every save. A computed value cannot disagree with the map.
-
-9. Leaflet: `[latitude, longitude]`. GeoJSON: `[longitude, latitude]`.
-
-10. The distance along the section, from its first point, to where the bridge starts.
-
-11. The API is the only place that decides. A request can reach it without the form (Swagger, another program), so every rule is enforced there.
-
-12. A popup is HTML. Escaping stops text from the database being run as code in the browser.
 
 # Reference
 
